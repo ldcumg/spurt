@@ -1,0 +1,32 @@
+name: Temp Preview
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+on:
+  push:
+    branches: [perf/font-dynamic-subset]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-temp-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+      - run: pnpm exec vercel build --token=${{ secrets.VERCEL_TOKEN }}
+      - name: 배포 (alias 없음)
+        run: |
+          DEPLOYMENT_URL=$(pnpm exec vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})
+          echo "$DEPLOYMENT_URL" >> "$GITHUB_STEP_SUMMARY"
