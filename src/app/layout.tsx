@@ -2,11 +2,6 @@ import "./globals.css";
 import { DISCLOSURE_ROOT_ID } from "@/constants/dom";
 import QueryProvider from "@/providers/QueryProvider";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-
-const pretendard = localFont({
-  src: "./../assets/fonts/PretendardVariable.woff2",
-});
 
 export const metadata: Metadata = {
   title: "Spurt",
@@ -21,7 +16,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="ko"
-      className={`${pretendard.className} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="flex min-h-full flex-col">
         <QueryProvider>
